@@ -1,0 +1,7 @@
+{
+  "name": "mayor-edad",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

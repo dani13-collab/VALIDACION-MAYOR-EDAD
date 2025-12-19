@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Registro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form [formGroup]="form" (ngSubmit)="registrar()">
+
+    <ion-item>
+      <ion-label position="floating">Fecha de nacimiento</ion-label>
+      <ion-input
+        type="date"
+        formControlName="fechaNacimiento">
+      </ion-input>
+    </ion-item>
+
+    
+    <ion-note color="danger" *ngIf="fechaNacimiento?.hasError('menorEdad') && fechaNacimiento?.touched">
+      Debes ser mayor de 18 años.
+    </ion-note>
+
+    <ion-note color="danger" *ngIf="fechaNacimiento?.hasError('required') && fechaNacimiento?.touched">
+      La fecha de nacimiento es obligatoria.
+    </ion-note>
+
+    <br>
+
+    <ion-button
+      type="submit"
+      expand="block"
+      color="success"
+      [disabled]="form.invalid">
+      Registrarse
+    </ion-button>
+
+  </form>
+
+</ion-content>
